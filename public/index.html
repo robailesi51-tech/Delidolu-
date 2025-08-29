@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OBEZİNGO Shop</title>
+</head>
+<body>
+  <h1>OBEZİNGO Shop</h1>
+  <p>En kral ürün: OBEZİNGO — 99 TL</p>
+  <button onclick="buy()">Satın Al</button>
+
+  <script>
+    function buy(){
+      const order = {
+        isim: "Deneme Kullanıcı",
+        adres: "İstanbul",
+        items: [{name:"OBEZİNGO",price:99}],
+        toplam:99,
+        tarih:new Date().toLocaleString()
+      };
+      fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(order)})
+        .then(r=>r.json()).then(d=>alert('Sipariş başarıyla kaydedildi!'));
+    }
+  </script>
+</body>
+</html>

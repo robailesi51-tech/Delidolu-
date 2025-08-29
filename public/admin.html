@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Paneli - Siparişler</title>
+</head>
+<body>
+  <h1>Admin Paneli</h1>
+  <table border="1" cellpadding="5">
+    <thead>
+      <tr><th>Tarih</th><th>İsim</th><th>Adres</th><th>Ürünler</th><th>Toplam</th></tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <script>
+    async function load(){
+      const res = await fetch('/api/orders');
+      const data = await res.json();
+      const tbody = document.getElementById('tbody');
+      tbody.innerHTML='';
+      data.forEach(o=>{
+        let items = (o.items||[]).map(it=>it.name+' ('+it.price+' TL)').join(', ');
+        tbody.innerHTML += '<tr><td>'+o.tarih+'</td><td>'+o.isim+'</td><td>'+o.adres+'</td><td>'+items+'</td><td>'+o.toplam+' TL</td></tr>';
+      });
+    }
+    load();
+  </script>
+</body>
+</html>
